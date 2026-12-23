@@ -11,35 +11,29 @@ function showNotification(message, className) {
 }
 
 const firstPromise = new Promise((resolve, reject) => {
-  const handleLeftClick = (e) => {
-    if (e.button === 0) {
-      clearTimeout(timerId);
-      document.removeEventListener('mousedown', handleLeftClick);
-      resolve('First promise was resolved on a left click in the document');
-    }
+  const handleLeftClick = () => {
+    clearTimeout(timerId);
+    document.removeEventListener('click', handleLeftClick);
+    resolve('First promise was resolved');
   };
 
   const timerId = setTimeout(() => {
-    document.removeEventListener('mousedown', handleLeftClick);
-    reject(
-      new Error('First promise was rejected in 3 seconds if not clicked'),
-    );
+    document.removeEventListener('click', handleLeftClick);
+    reject(new Error('First promise was rejected'));
   }, 3000);
 
-  document.addEventListener('mousedown', handleLeftClick);
+  document.addEventListener('click', handleLeftClick);
 });
 
 const secondPromise = new Promise((resolve) => {
   const cleanup = () => {
-    document.removeEventListener('mousedown', handleMouseDown);
+    document.removeEventListener('click', handleClick);
     document.removeEventListener('contextmenu', handleContextMenu);
   };
 
-  const handleMouseDown = (e) => {
-    if (e.button === 0 || e.button === 2) {
-      cleanup();
-      resolve('Second promise was resolved');
-    }
+  const handleClick = () => {
+    cleanup();
+    resolve('Second promise was resolved');
   };
 
   const handleContextMenu = (e) => {
@@ -48,7 +42,7 @@ const secondPromise = new Promise((resolve) => {
     resolve('Second promise was resolved');
   };
 
-  document.addEventListener('mousedown', handleMouseDown);
+  document.addEventListener('click', handleClick);
   document.addEventListener('contextmenu', handleContextMenu);
 });
 
@@ -60,10 +54,7 @@ const thirdPromise = new Promise((resolve) => {
     if (hasLeftClick && hasRightClick) {
       document.removeEventListener('click', handleLeftClick);
       document.removeEventListener('contextmenu', handleRightClick);
-      resolve(
-        'Third promise was resolved only after both left and right clicks'
-          + ' happened',
-      );
+      resolve('Third promise was resolved');
     }
   };
 
