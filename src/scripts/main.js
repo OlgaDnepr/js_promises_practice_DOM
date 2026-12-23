@@ -11,10 +11,12 @@ function showNotification(message, className) {
 }
 
 const firstPromise = new Promise((resolve, reject) => {
-  const handleLeftClick = () => {
-    clearTimeout(timerId);
-    document.removeEventListener('click', handleLeftClick);
-    resolve('First promise was resolved');
+  const handleLeftClick = (e) => {
+    if (e.button === 0) {
+      clearTimeout(timerId);
+      document.removeEventListener('click', handleLeftClick);
+      resolve('First promise was resolved');
+    }
   };
 
   const timerId = setTimeout(() => {
@@ -31,15 +33,19 @@ const secondPromise = new Promise((resolve) => {
     document.removeEventListener('contextmenu', handleContextMenu);
   };
 
-  const handleClick = () => {
-    cleanup();
-    resolve('Second promise was resolved');
+  const handleClick = (e) => {
+    if (e.button === 0) {
+      cleanup();
+      resolve('Second promise was resolved');
+    }
   };
 
   const handleContextMenu = (e) => {
-    e.preventDefault();
-    cleanup();
-    resolve('Second promise was resolved');
+    if (e.button === 2) {
+      e.preventDefault();
+      cleanup();
+      resolve('Second promise was resolved');
+    }
   };
 
   document.addEventListener('click', handleClick);
@@ -58,15 +64,19 @@ const thirdPromise = new Promise((resolve) => {
     }
   };
 
-  const handleLeftClick = () => {
-    hasLeftClick = true;
-    checkDone();
+  const handleLeftClick = (e) => {
+    if (e.button === 0) {
+      hasLeftClick = true;
+      checkDone();
+    }
   };
 
   const handleRightClick = (e) => {
-    e.preventDefault();
-    hasRightClick = true;
-    checkDone();
+    if (e.button === 2) {
+      e.preventDefault();
+      hasRightClick = true;
+      checkDone();
+    }
   };
 
   document.addEventListener('click', handleLeftClick);
